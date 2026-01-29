@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КлассВопрос - для класса 5.3</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #5d6afb;
+            --secondary-color: #7c8cff;
+            --accent-color: #ff9a76;
+            --light-color: #f8f9ff;
+            --dark-color: #2d3748;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7ff 0%, #eef1ff 100%);
+            color: #333;
+            line-height: 1.6;
+            max-width: 100%;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px 20px;
+            border-radius: 0 0 25px 25px;
+            box-shadow: 0 8px 25px rgba(93, 106, 251, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        
+        .logo i {
+            font-size: 2.2rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px;
+            border-radius: 50%;
+        }
+        
+        .class-info {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-top: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        /* Навигация */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: white;
+            padding: 12px 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-height: 50px;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        .nav-btn.active {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        /* Основной контент */
+        .content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: none;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Формы */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+        }
+        
+        /* Кнопки */
+        .btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(93, 106, 251, 0.3);
+        }
+        
+        .btn-block {
+            width: 100%;
+        }
+        
+        /* Вопросы */
+        .question {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .date {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+        
+        .author {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .question-text {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        
+        .answers-count {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Ответы */
+        .answer {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 15px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .answer-author {
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* Уведомления */
+        .alert {
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 5px solid #10b981;
+        }
+        
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 5px solid #ef4444;
+        }
+        
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+        
+        /* Для мобильных */
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .nav-buttons {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .nav-btn {
+                min-width: calc(50% - 10px);
+                font-size: 0.85rem;
+            }
+            
+            h2 {
+                font-size: 1.4rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+        
+        /* Если нет вопросов */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #64748b;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        /* Поиск */
+        .search-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .search-container i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+        
+        .search-container input {
+            padding-left: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-comments"></i>
+                <span>КлассВопрос</span>
+            </div>
+            <div class="class-info">Только для учеников класса 5.3</div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn active" data-page="home">
+                    <i class="fas fa-home"></i> Главная
+                </button>
+                <button class="nav-btn" data-page="questions">
+                    <i class="fas fa-question-circle"></i> Вопросы
+                </button>
+                <button class="nav-btn" data-page="ask">
+                    <i class="fas fa-plus-circle"></i> Задать вопрос
+                </button>
+                <button class="nav-btn" data-page="profile">
+                    <i class="fas fa-user"></i> Профиль
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Основной контент -->
+    <main class="container">
+        <!-- Экран авторизации -->
+        <div id="auth-screen" class="content active">
+            <div class="card">
+                <h2><i class="fas fa-door-open"></i> КлассВопрос</h2>
+                <p>Закрытая платформа для класса 5.3. Задавайте вопросы по школьным предметам и домашним заданиям.</p>
+                
+                <div id="login-form">
+                    <h3>Вход в систему</h3>
+                    <div class="alert alert-success" id="register-success" style="display: none;">
+                        <i class="fas fa-check-circle"></i> Регистрация успешна! Теперь войдите.
+                    </div>
+                    <div class="form-group">
+                        <label for="login-email">Электронная почта</label>
+                        <input type="email" id="login-email" placeholder="ваша@почта.ру">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Пароль</label>
+                        <input type="password" id="login-password" placeholder="Ваш пароль">
+                    </div>
+                    <button class="btn btn-block" id="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="#" id="show-register" style="color: var(--primary-color); font-weight: 600; text-decoration: none;">Нет аккаунта? Зарегистрируйтесь</a>
+                    </div>
+                </div>
+                
+                <div id="register-form" style="display: none;">
+                    <h3>Регистрация</h3>
+                    <div class="form-group">
+                        <label for="reg-name">Ваше имя и фамилия</label>
+                        <input type="text" id="reg-name" placeholder="Иван Иванов">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Электронная почта</label>
+                        <input type="email" id="reg-email" placeholder="ваша@почта.ру">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Пароль</label>
+                        <input type="password" id="reg-password" placeholder="Придумайте пароль">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-confirm">Подтверждение пароля</label>
+                        <input type="password" id="reg-confirm" placeholder="Повторите пароль">
+                    </div>
+                    <button class="btn btn-block" id="register-btn">
+                        <i class="fas fa-user-plus"></i> Зарегистрироваться
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="#" id="show-login" style="color: var(--primary-color); font-weight: 600; text-decoration: none;">Уже есть аккаунт? Войдите</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Главная страница -->
+        <div id="home-page" class="content">
+            <div class="card">
+                <h2><i class="fas fa-home"></i> Главная</h2>
+                <p>Добро пожаловать на платформу <strong>КлассВопрос</strong> для класса 5.3!</p>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #f0f4ff; border-radius: 12px;">
+                    <h3><i class="fas fa-info-circle"></i> Как пользоваться?</h3>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>Задавайте вопросы по любым школьным предметам</li>
+                        <li>Отвечайте на вопросы одноклассников</li>
+                        <li>Помогайте друг другу с уроками</li>
+                    </ul>
+                </div>
+                
+                <h3 style="margin-top: 25px;"><i class="fas fa-question"></i> Последние вопросы</h3>
+                <div id="recent-questions">
+                    <!-- Вопросы будут загружаться сюда -->
+                    <div class="empty-state" id="no-questions-message">
+                        <i class="fas fa-comment-slash"></i>
+                        <p>Пока нет ни одного вопроса</p>
+                        <p>Будьте первым, кто задаст вопрос!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Все вопросы -->
+        <div id="questions-page" class="content">
+            <div class="card">
+                <h2><i class="fas fa-question-circle"></i> Все вопросы</h2>
+                
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-questions" placeholder="Поиск вопросов...">
+                </div>
+                
+                <div id="all-questions">
+                    <!-- Вопросы будут загружаться сюда -->
+                    <div class="empty-state">
+                        <i class="fas fa-comment-slash"></i>
+                        <p>Пока нет ни одного вопроса</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Задать вопрос -->
+        <div id="ask-page" class="content">
+            <div class="card">
+                <h2><i class="fas fa-plus-circle"></i> Задать вопрос</h2>
+                <p>Задайте вопрос по любому школьному предмету или домашнему заданию.</p>
+                
+                <div class="form-group">
+                    <label for="question-title">Тема вопроса</label>
+                    <input type="text" id="question-title" placeholder="О чём ваш вопрос?">
+                </div>
+                <div class="form-group">
+                    <label for="question-text">Подробное описание</label>
+                    <textarea id="question-text" placeholder="Опишите подробно, что вам непонятно..."></textarea>
+                </div>
+                <button class="btn btn-block" id="submit-question">
+                    <i class="fas fa-paper-plane"></i> Опубликовать вопрос
+                </button>
+            </div>
+        </div>
+        
+        <!-- Профиль -->
+        <div id="profile-page" class="content">
+            <div class="card">
+                <h2><i class="fas fa-user"></i> Профиль</h2>
+                <div id="profile-info">
+                    <!-- Информация о пользователе -->
+                </div>
+                <div style="margin-top: 30px;">
+                    <button class="btn btn-block" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Выйти
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>КлассВопрос • Только для класса 5.3</p>
+        </div>
+    </footer>
+
+    <script>
+        // Данные - ТОЛЬКО реальные пользователи и вопросы
+        let currentUser = null;
+        let questions = []; // Начинаем с ПУСТОГО массива
+        
+        // Элементы DOM
+        const authScreen = document.getElementById('auth-screen');
+        const homePage = document.getElementById('home-page');
+        const questionsPage = document.getElementById('questions-page');
+        const askPage = document.getElementById('ask-page');
+        const profilePage = document.getElementById('profile-page');
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const showRegisterLink = document.getElementById('show-register');
+        const showLoginLink = document.getElementById('show-login');
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const submitQuestionBtn = document.getElementById('submit-question');
+        const searchQuestionsInput = document.getElementById('search-questions');
+        const recentQuestionsContainer = document.getElementById('recent-questions');
+        const allQuestionsContainer = document.getElementById('all-questions');
+        const profileInfoContainer = document.getElementById('profile-info');
+        const noQuestionsMessage = document.getElementById('no-questions-message');
+        
+        // Показать/скрыть формы авторизации
+        showRegisterLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            document.getElementById('register-success').style.display = 'none';
+        });
+        
+        showLoginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'block';
+        });
+        
+        // Навигация по страницам
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Снимаем активный класс со всех кнопок
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                // Добавляем активный класс текущей кнопке
+                button.classList.add('active');
+                
+                // Получаем страницу для отображения
+                const page = button.getAttribute('data-page');
+                
+                // Скрываем все страницы
+                document.querySelectorAll('.content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Если пользователь не авторизован, показываем экран авторизации
+                if (!currentUser && page !== 'home') {
+                    authScreen.classList.add('active');
+                    showAlert('Войдите в систему чтобы продолжить', 'error');
+                    return;
+                }
+                
+                // Показываем выбранную страницу
+                switch(page) {
+                    case 'home':
+                        homePage.classList.add('active');
+                        loadRecentQuestions();
+                        break;
+                    case 'questions':
+                        questionsPage.classList.add('active');
+                        loadAllQuestions();
+                        break;
+                    case 'ask':
+                        askPage.classList.add('active');
+                        break;
+                    case 'profile':
+                        profilePage.classList.add('active');
+                        loadProfileInfo();
+                        break;
+                }
+            });
+        });
+        
+        // Вход в систему
+        loginBtn.addEventListener('click', () => {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                showAlert('Введите email и пароль', 'error');
+                return;
+            }
+            
+            // Проверяем, есть ли пользователь в localStorage
+            if (localStorage.getItem('classQuestionUser')) {
+                const userData = JSON.parse(localStorage.getItem('classQuestionUser'));
+                if (userData.email === email && userData.password === password) {
+                    currentUser = userData;
+                    showAlert('Вы успешно вошли!', 'success');
+                    
+                    // Переключаем на главную страницу
+                    authScreen.classList.remove('active');
+                    homePage.classList.add('active');
+                    
+                    // Обновляем активную кнопку навигации
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    document.querySelector('[data-page="home"]').classList.add('active');
+                    
+                    // Загружаем вопросы пользователя
+                    loadUserQuestions();
+                    loadRecentQuestions();
+                } else {
+                    showAlert('Неверный email или пароль', 'error');
+                }
+            } else {
+                showAlert('Аккаунт не найден. Зарегистрируйтесь.', 'error');
+            }
+        });
+        
+        // Регистрация
+        registerBtn.addEventListener('click', () => {
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm').value;
+            
+            if (!name || !email || !password || !confirm) {
+                showAlert('Заполните все поля', 'error');
+                return;
+            }
+            
+            if (password !== confirm) {
+                showAlert('Пароли не совпадают', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showAlert('Пароль должен быть не менее 6 символов', 'error');
+                return;
+            }
+            
+            // Сохраняем пользователя
+            const userData = {
+                name: name,
+                email: email,
+                password: password,
+                joined: new Date().toLocaleDateString('ru-RU'),
+                questions: 0,
+                answers: 0
+            };
+            
+            localStorage.setItem('classQuestionUser', JSON.stringify(userData));
+            
+            showAlert('Регистрация успешна! Теперь войдите.', 'success');
+            
+            // Переключаем на форму входа
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'block';
+            document.getElementById('register-success').style.display = 'block';
+            
+            // Очищаем поля
+            document.getElementById('reg-name').value = '';
+            document.getElementById('reg-email').value = '';
+            document.getElementById('reg-password').value = '';
+            document.getElementById('reg-confirm').value = '';
+        });
+        
+        // Выход из системы
+        logoutBtn.addEventListener('click', () => {
+            currentUser = null;
+            showAlert('Вы вышли из системы', 'success');
+            
+            // Переключаем на экран авторизации
+            document.querySelectorAll('.content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            authScreen.classList.add('active');
+            
+            // Сбрасываем активную кнопку навигации
+            navButtons.forEach(btn => btn.classList.remove('active'));
+            document.querySelector('[data-page="home"]').classList.add('active');
+        });
+        
+        // Задать вопрос
+        submitQuestionBtn.addEventListener('click', () => {
+            if (!currentUser) {
+                showAlert('Войдите в систему чтобы задать вопрос', 'error');
+                return;
+            }
+            
+            const title = document.getElementById('question-title').value;
+            const text = document.getElementById('question-text').value;
+            
+            if (!title || !text) {
+                showAlert('Заполните тему и описание вопроса', 'error');
+                return;
+            }
+            
+            // Создаем новый вопрос
+            const newQuestion = {
+                id: Date.now(), // Используем timestamp как ID
+                title: title,
+                text: text,
+                author: currentUser.name,
+                date: new Date().toLocaleDateString('ru-RU'),
+                answers: []
+            };
+            
+            // Добавляем вопрос в массив
+            questions.unshift(newQuestion);
+            
+            // Сохраняем вопросы в localStorage
+            saveQuestions();
+            
+            // Обновляем статистику пользователя
+            updateUserStats();
+            
+            showAlert('Вопрос опубликован!', 'success');
+            
+            // Очищаем форму
+            document.getElementById('question-title').value = '';
+            document.getElementById('question-text').value = '';
+            
+            // Переключаем на страницу вопросов
+            document.querySelectorAll('.content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            questionsPage.classList.add('active');
+            loadAllQuestions();
+            
+            // Обновляем активную кнопку навигации
+            navButtons.forEach(btn => btn.classList.remove('active'));
+            document.querySelector('[data-page="questions"]').classList.add('active');
+        });
+        
+        // Поиск вопросов
+        searchQuestionsInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            loadAllQuestions(searchTerm);
+        });
+        
+        // Функция показа уведомления
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+            
+            // Вставляем уведомление в начало контента
+            const currentPage = document.querySelector('.content.active');
+            currentPage.insertBefore(alertDiv, currentPage.firstChild);
+            
+            // Удаляем уведомление через 5 секунд
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.parentNode.removeChild(alertDiv);
+                }
+            }, 5000);
+        }
+        
+        // Загрузка последних вопросов
+        function loadRecentQuestions() {
+            recentQuestionsContainer.innerHTML = '';
+            
+            // Загружаем вопросы из localStorage
+            loadQuestionsFromStorage();
+            
+            if (questions.length === 0) {
+                noQuestionsMessage.style.display = 'block';
+                return;
+            }
+            
+            noQuestionsMessage.style.display = 'none';
+            
+            // Показываем 3 последних вопроса
+            const recentQuestions = questions.slice(0, 3);
+            
+            recentQuestions.forEach(question => {
+                recentQuestionsContainer.appendChild(createQuestionElement(question));
+            });
+        }
+        
+        // Загрузка всех вопросов
+        function loadAllQuestions(searchTerm = '') {
+            allQuestionsContainer.innerHTML = '';
+            
+            // Загружаем вопросы из localStorage
+            loadQuestionsFromStorage();
+            
+            if (questions.length === 0) {
+                allQuestionsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-comment-slash"></i>
+                        <p>Пока нет ни одного вопроса</p>
+                        <p>Задайте первый вопрос!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let filteredQuestions = questions;
+            
+            // Фильтруем по поисковому запросу
+            if (searchTerm) {
+                filteredQuestions = questions.filter(q => 
+                    q.title.toLowerCase().includes(searchTerm) || 
+                    q.text.toLowerCase().includes(searchTerm) ||
+                    q.author.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            if (filteredQuestions.length === 0) {
+                allQuestionsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <p>Ничего не найдено по запросу "${searchTerm}"</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredQuestions.forEach(question => {
+                allQuestionsContainer.appendChild(createQuestionElement(question, true));
+            });
+        }
+        
+        // Создание элемента вопроса
+        function createQuestionElement(question, showFullText = false) {
+            const questionEl = document.createElement('div');
+            questionEl.className = 'question';
+            
+            // Ограничиваем текст на главной странице
+            let questionText = question.text;
+            if (!showFullText && questionText.length > 150) {
+                questionText = questionText.substring(0, 150) + '...';
+            }
+            
+            questionEl.innerHTML = `
+                <div class="question-header">
+                    <div class="author">
+                        <i class="fas fa-user"></i>
+                        ${question.author}
+                    </div>
+                    <span class="date">${question.date}</span>
+                </div>
+                <h3 style="margin-bottom: 10px; color: var(--dark-color);">${question.title}</h3>
+                <div class="question-text">${questionText}</div>
+                <div class="answers-count">
+                    <i class="fas fa-comments"></i>
+                    Ответов: ${question.answers.length}
+                </div>
+            `;
+            
+            // Добавляем обработчик клика
+            questionEl.addEventListener('click', () => {
+                showQuestionDetails(question);
+            });
+            
+            return questionEl;
+        }
+        
+        // Показать детали вопроса
+        function showQuestionDetails(question) {
+            // Создаем модальное окно
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+                padding: 20px;
+            `;
+            
+            modal.innerHTML = `
+                <div style="background: white; border-radius: 20px; padding: 25px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="color: var(--primary-color); margin: 0;">${question.title}</h2>
+                        <button id="close-modal" style="background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #94a3b8;">&times;</button>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px; display: flex; align-items: center; gap: 15px;">
+                        <div class="author">
+                            <i class="fas fa-user"></i>
+                            ${question.author}
+                        </div>
+                        <span class="date">${question.date}</span>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px; padding: 20px; background: #f8fafc; border-radius: 12px;">
+                        ${question.text}
+                    </div>
+                    
+                    <h3 style="margin-bottom: 15px;">Ответы (${question.answers.length}):</h3>
+                    
+                    <div id="question-answers">
+                        ${question.answers.length > 0 
+                            ? question.answers.map(answer => `
+                                <div class="answer">
+                                    <div class="answer-author">
+                                        <i class="fas fa-user"></i>
+                                        ${answer.author}
+                                    </div>
+                                    <div>${answer.text}</div>
+                                </div>
+                            `).join('')
+                            : '<p style="text-align: center; color: #94a3b8; padding: 20px;">Пока нет ответов на этот вопрос</p>'
+                        }
+                    </div>
+                    
+                    ${currentUser ? `
+                        <div style="margin-top: 25px;">
+                            <h4>Добавить ответ:</h4>
+                            <textarea id="new-answer-text" placeholder="Напишите ваш ответ..." style="width: 100%; padding: 15px; border-radius: 10px; border: 2px solid #e2e8f0; margin-bottom: 15px; min-height: 100px;"></textarea>
+                            <button id="submit-answer" class="btn" style="width: 100%;">Отправить ответ</button>
+                        </div>
+                    ` : '<p style="margin-top: 20px; text-align: center; color: #64748b;">Войдите в систему чтобы ответить</p>'}
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Закрытие модального окна
+            document.getElementById('close-modal').addEventListener('click', () => {
+                document.body.removeChild(modal);
+            });
+            
+            // Отправка ответа
+            if (currentUser) {
+                document.getElementById('submit-answer').addEventListener('click', () => {
+                    const answerText = document.getElementById('new-answer-text').value;
+                    
+                    if (!answerText) {
+                        showAlert('Введите текст ответа', 'error');
+                        return;
+                    }
+                    
+                    // Добавляем ответ к вопросу
+                    question.answers.push({
+                        author: currentUser.name,
+                        text: answerText
+                    });
+                    
+                    // Сохраняем обновленные вопросы
+                    saveQuestions();
+                    
+                    // Обновляем статистику пользователя
+                    updateUserStats();
+                    
+                    showAlert('Ответ добавлен!', 'success');
+                    
+                    // Обновляем список ответов
+                    document.getElementById('question-answers').innerHTML += `
+                        <div class="answer">
+                            <div class="answer-author">
+                                <i class="fas fa-user"></i>
+                                ${currentUser.name}
+                            </div>
+                            <div>${answerText}</div>
+                        </div>
+                    `;
+                    
+                    // Очищаем поле ввода
+                    document.getElementById('new-answer-text').value = '';
+                    
+                    // Обновляем вопросы на страницах
+                    loadRecentQuestions();
+                    loadAllQuestions();
+                });
+            }
+        }
+        
+        // Загрузка профиля
+        function loadProfileInfo() {
+            profileInfoContainer.innerHTML = '';
+            
+            if (!currentUser) return;
+            
+            // Загружаем вопросы пользователя
+            const userQuestions = questions.filter(q => q.author === currentUser.name);
+            
+            // Считаем ответы пользователя
+            let userAnswers = 0;
+            questions.forEach(q => {
+                userAnswers += q.answers.filter(a => a.author === currentUser.name).length;
+            });
+            
+            profileInfoContainer.innerHTML = `
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <div style="background: var(--primary-color); color: white; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 15px;">
+                        ${currentUser.name.charAt(0).toUpperCase()}
+                    </div>
+                    <h3>${currentUser.name}</h3>
+                    <p style="color: #64748b;">Ученик класса 5.3</p>
+                </div>
+                
+                <div style="display: flex; justify-content: space-around; margin-bottom: 25px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--primary-color);">${userQuestions.length}</div>
+                        <div style="color: #64748b;">Вопросов</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--accent-color);">${userAnswers}</div>
+                        <div style="color: #64748b;">Ответов</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <h3>Мои вопросы:</h3>
+                    ${userQuestions.length > 0 
+                        ? userQuestions.slice(0, 3).map(q => `
+                            <div style="padding: 15px; background: #f8fafc; border-radius: 10px; margin-bottom: 10px;">
+                                <div style="font-weight: 600; margin-bottom: 5px;">${q.title}</div>
+                                <div style="font-size: 0.9rem; color: #64748b;">${q.answers.length} ответов • ${q.date}</div>
+                            </div>
+                        `).join('')
+                        : '<p style="text-align: center; color: #94a3b8; padding: 20px;">Вы еще не задавали вопросов</p>'
+                    }
+                </div>
+            `;
+        }
+        
+        // Сохранение вопросов в localStorage
+        function saveQuestions() {
+            localStorage.setItem('classQuestions', JSON.stringify(questions));
+        }
+        
+        // Загрузка вопросов из localStorage
+        function loadQuestionsFromStorage() {
+            const savedQuestions = localStorage.getItem('classQuestions');
+            if (savedQuestions) {
+                questions = JSON.parse(savedQuestions);
+            }
+        }
+        
+        // Загрузка вопросов пользователя
+        function loadUserQuestions() {
+            loadQuestionsFromStorage();
+        }
+        
+        // Обновление статистики пользователя
+        function updateUserStats() {
+            if (!currentUser) return;
+            
+            const userData = JSON.parse(localStorage.getItem('classQuestionUser'));
+            
+            // Подсчет вопросов пользователя
+            const userQuestions = questions.filter(q => q.author === currentUser.name).length;
+            
+            // Подсчет ответов пользователя
+            let userAnswers = 0;
+            questions.forEach(q => {
+                userAnswers += q.answers.filter(a => a.author === currentUser.name).length;
+            });
+            
+            userData.questions = userQuestions;
+            userData.answers = userAnswers;
+            
+            localStorage.setItem('classQuestionUser', JSON.stringify(userData));
+            currentUser = userData;
+        }
+        
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            // Проверяем, авторизован ли пользователь
+            const savedUser = localStorage.getItem('classQuestionUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                
+                // Показываем главную страницу
+                authScreen.classList.remove('active');
+                homePage.classList.add('active');
+                
+                // Загружаем вопросы
+                loadQuestionsFromStorage();
+                loadRecentQuestions();
+            }
+        });
+    </script>
+</body>
+</html>
